@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website Portal</title>
+<style>
+:root{--green:#0fae66;--navy:#06172f;--ink:#334155}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Bengali","Segoe UI",Arial,sans-serif;background:var(--green);color:var(--ink);margin:0}
+header{background:linear-gradient(45deg,#000,var(--navy) 75%,#0b57d0);color:#fff;text-align:center;padding:22px 12px;border-bottom:1px solid #e2e8f0}
+header h1{font-size:26px;margin:0 0 6px;font-weight:700}
+header p{font-size:14px;color:#faa61a;margin:0}
+.container{max-width:1500px;margin:0 auto;padding:25px 20px}
+.portal-tools{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px auto 0}
+.portal-search{width:min(380px,100%);height:42px;padding:0 12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 3px 10px #0001}
+.portal-search input{width:100%;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:13px}
+#clearSearch{display:none;border:0;background:none;color:#64748b;font-size:22px;cursor:pointer}
+.admin-toggle,.save-btn{border:0;border-radius:9px;padding:11px 16px;background:#fff;color:#075c3a;font-weight:700;cursor:pointer}
+.admin-toggle:hover,.save-btn:hover{filter:brightness(.95)}
+.search-message{text-align:center;font-size:12px;color:#fff;margin:8px 0 0}
+.website-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.website-item{min-width:0;text-align:center}
+.website-button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:85%;min-height:100px;margin:auto;padding:10px 5px;background:linear-gradient(145deg,#13bfa6,#f0f4fa);border:1px solid #e1e7f0;border-radius:12px;color:#475569;text-decoration:none;box-shadow:3px 3px 8px #94a3b329,-3px -3px 8px #ffffffcc;transition:all .25s ease}
+.website-button:hover{background:linear-gradient(145deg,#edf3ff,#fff);border-color:#e81224;transform:translateY(-3px);box-shadow:0 7px 16px #64748b29}
+.website-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;font-size:25px;border-radius:5px;background:#edf2ff;box-shadow:0 2px 5px #64748b1a;overflow:hidden}
+.website-icon img{width:20px;height:20px;object-fit:contain;display:block}
+.website-button>span:not(.website-icon){display:block;max-width:100%;font-size:12px;font-weight:600;line-height:1.4;color:#475569;overflow-wrap:anywhere}
+.website-name{display:block;margin-top:6px;padding:0 2px;font-size:14px;font-weight:bold;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+.card-actions{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.card-actions button{border:0;border-radius:5px;padding:4px 7px;font-size:11px;cursor:pointer}
+.edit-card{background:#fff3cd;color:#795600}.delete-card{background:#ffe1e1;color:#a21d1d}
+.admin-panel{display:none;max-width:720px;margin:0 auto 22px;padding:18px;background:#fff;border-radius:14px;box-shadow:0 8px 25px #003b2b30}
+.admin-panel.open{display:block}
+.admin-panel h2{margin:0 0 14px;color:#123}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;color:#334155}
+.field input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.file-note{font-size:11px;color:#64748b}
+.form-actions{display:flex;gap:8px;margin-top:14px}
+.save-btn{background:#087d4a;color:#fff}.cancel-btn{background:#e2e8f0;color:#334155;border:0;border-radius:9px;padding:11px 16px;cursor:pointer}
+footer{margin-top:20px;padding:18px 10px;text-align:center;background:#f8fafc;border-top:1px solid #e8edf4;color:#94a3b8;font-size:12px}
+@media(max-width:1200px){.website-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+@media(max-width:900px){.website-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.container{padding:20px 14px}}
+@media(max-width:550px){.website-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.website-button{min-height:88px;padding:8px 4px;border-radius:10px}.website-icon{width:32px;height:32px;font-size:21px}.website-button>span:not(.website-icon){font-size:10px}.website-name{font-size:9px}header h1{font-size:22px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:350px){.website-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.website-button:focus-visible{outline:2px solid #93b4f8;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌐 My Website Portal</h1>
+<p>আপনার প্রয়োজনীয় সকল ওয়েবসাইট এক জায়গায়</p>
+<div class="portal-tools">
+<div class="portal-search"><span>🔎</span><input type="search" id="websiteSearch" placeholder="Search website..." autocomplete="off" aria-label="Search websites"><button type="button" id="clearSearch" aria-label="Clear search">×</button></div>
+<button type="button" class="admin-toggle" id="adminToggle">＋ নতুন কার্ড যোগ করুন</button>
+</div>
+<div class="search-message" id="searchMessage" aria-live="polite"></div>
+</header>
+<main class="container">
+<section class="admin-panel" id="adminPanel">
+<h2 id="formTitle">নতুন ওয়েবসাইট কার্ড</h2>
+<form id="websiteForm">
+<div class="form-grid">
+<div class="field"><label for="siteName">নাম</label><input id="siteName" type="text" required maxlength="100" placeholder="যেমন: Master Panel"></div>
+<div class="field"><label for="siteCaption">ক্যাপশন</label><input id="siteCaption" type="text" required maxlength="120" placeholder="কার্ডের নিচে দেখাবে"></div>
+<div class="field full"><label for="siteUrl">ওয়েবসাইট লিংক</label><input id="siteUrl" type="url" required placeholder="https://example.com"></div>
+<div class="field full"><label for="siteLogo">PNG লোগো (20 × 20 px)</label><input id="siteLogo" type="file" accept="image/png"><span class="file-note">শুধুমাত্র PNG। বড় ছবি দিলেও কার্ডে 20 × 20 পিক্সেল দেখাবে। নতুন কার্ডে লোগো দেওয়া বাধ্যতামূলক।</span><span class="file-note" id="logoStatus"></span></div>
+</div>
+<div class="form-actions"><button class="save-btn" type="submit">সেভ করুন</button><button class="cancel-btn" type="button" id="cancelEdit">বাতিল</button></div>
+</form>
+</section>
+<div class="website-grid" id="websiteGrid"></div>
+</main>
+<footer>© 2026 My Website Portal | ডিজাইন : শহিদুল ইসলাম, হবো হবো ইঞ্জিনিয়ার (AI_2078), সফট হোস্ট আইটি, টিম খুলনা।</footer>
+<script>
+const defaultSites = [{"name": "Google Meet (fpo)", "caption": "Google Meet (fpo)", "url": "https://meet.google.com/meet/fjy-mhjf-fpo/", "iconHtml": "<span class=\"website-icon\">🎦<\/span>"}, {"name": "Google Meet (kdj)", "caption": "Google Meet (kdj)", "url": "https://meet.google.com/meet/tyf-ftkf-kdj", "iconHtml": "<span class=\"website-icon\">🎥<\/span>"}, {"name": "Master Panel", "caption": "Master Panel", "url": "https://softhostit.com/user", "iconHtml": "<span class=\"website-icon\">🚀<\/span>"}, {"name": "All NewsPaper", "caption": "All NewsPaper", "url": "https://www.allbanglanewspaperbd.com/", "iconHtml": "<span class=\"website-icon\">🔄<\/span>"}, {"name": "Safe BD News", "caption": "Safe BD News", "url": "https://safebdnews.com/", "iconHtml": "<span class=\"website-icon\">🎙️<\/span>"}, {"name": "SafeBDNews Admin", "caption": "SafeBDNews Admin", "url": "https://safebdnews.com/admin", "iconHtml": "<span class=\"website-icon\">📝<\/span>"}, {"name": "Gonok Khata ERP", "caption": "Gonok Khata ERP", "url": "https://gonokkhata.oxhostbd.com", "iconHtml": "<span class=\"website-icon\">🏷<\/span>"}, {"name": "Madrasa Software", "caption": "Madrasa Software", "url": "https://madrasha.hostzonebd.com/dashboard", "iconHtml": "<span class=\"website-icon\">🕌<\/span>"}, {"name": "Electronics Software", "caption": "Electronics Software", "url": "https://electronics.bsoftbd.com/user", "iconHtml": "<span class=\"website-icon\">🔌<\/span>"}, {"name": "Train Ticket", "caption": "Train Ticket", "url": "https://eticket.railway.gov.bd//", "iconHtml": "<span class=\"website-icon\">🚂<\/span>"}, {"name": "The Silent Moment", "caption": "The Silent Moment", "url": "https://shahidul-islam.oxhostbd.com", "iconHtml": "<span class=\"website-icon\">🖼️<\/span>"}, {"name": "Silent Moment Admin", "caption": "Silent Moment Admin", "url": "https://shahidul-islam.oxhostbd.com/admin/index.php", "iconHtml": "<span class=\"website-icon\">[°◉]<\/span>"}, {"name": "Land Management", "caption": "Land Management", "url": "https://lsg-land-owner.land.gov.bd/login", "iconHtml": "<span class=\"website-icon\">⛰️<\/span>"}, {"name": "DNS dumpster", "caption": "DNS dumpster", "url": "https://dnsdumpster.com/", "iconHtml": "<span class=\"website-icon\">🛢️<\/span>"}, {"name": "Whois (Domain Check)", "caption": "Whois (Domain Check)", "url": "https://www.whois.com/", "iconHtml": "<span class=\"website-icon\">🌍️<\/span>"}, {"name": "intoDNS (Sarver Check)", "caption": "intoDNS (Sarver Check)", "url": "https://intodns.com/", "iconHtml": "<span class=\"website-icon\">ɪᴘ<\/span>"}, {"name": "Vat Submit", "caption": "Vat Submit", "url": "https://vat.gov.bd/sap/bc/ui5_ui5/sap/zmcf_pri/index.html?sap-client=500&sap-language=EN#/home", "iconHtml": "<span class=\"website-icon\">💰<\/span>"}, {"name": "Net Speed Test", "caption": "Net Speed Test", "url": "https://www.speedtest.sg/", "iconHtml": "<span class=\"website-icon\">📶<\/span>"}, {"name": "Daraz.com", "caption": "Daraz.com", "url": "https://www.daraz.com.bd/#?", "iconHtml": "<span class=\"website-icon\">🛒<\/span>"}, {"name": "Bikroy.com", "caption": "Bikroy.com", "url": "https://bikroy.com/khulna", "iconHtml": "<span class=\"website-icon\">🗑️<\/span>"}, {"name": "chiroj.com", "caption": "chiroj.com", "url": "https://chiroj.com", "iconHtml": "<span class=\"website-icon\">🧣<\/span>"}, {"name": "Code Editor", "caption": "Code Editor", "url": "https://mrdigitals.com/code-editor/", "iconHtml": "<span class=\"website-icon\"> 👩🏻‍💻 <\/span>"}, {"name": "Free TV", "caption": "Free TV", "url": "https://famelack.com/tv/in", "iconHtml": "<span class=\"website-icon\">📺<\/span>"}, {"name": "Task Manager", "caption": "Task Manager", "url": "https://note.softhostit.com/tasks", "iconHtml": "<span class=\"website-icon\">📋<\/span>"}, {"name": "SVG Icon", "caption": "SVG Icon", "url": "https://iconbuddy.com/", "iconHtml": "<span class=\"website-icon\">👀<\/span>"}, {"name": "Vectorization", "caption": "Vectorization", "url": "https://vectorization.eu/", "iconHtml": "<span class=\"website-icon\">𝓥<\/span>"}, {"name": "Software List", "caption": "Software List", "url": "https://getintopc.com/all-software-categories/", "iconHtml": "<span class=\"website-icon\">💿<\/span>"}, {"name": "Movie FTP 1", "caption": "Movie FTP 1", "url": "https://officialmoviebox.com/newWeb/movie", "iconHtml": "<span class=\"website-icon\">🎬<\/span>"}, {"name": "Movie FTP 2", "caption": "Movie FTP 2", "url": "https://server3.ftpbd.net/", "iconHtml": "<span class=\"website-icon\">🎥<\/span>"}, {"name": "Facebook VDO Download", "caption": "Facebook VDO Download", "url": "https://fdown.net/", "iconHtml": "<span class=\"website-icon\">⬇️<\/span>"}, {"name": "Online EXIF Viewer", "caption": "Online EXIF Viewer", "url": "https://onlineexifviewer.com/", "iconHtml": "<span class=\"website-icon\">📷<\/span>"}, {"name": "Spark IT/ftp", "caption": "Spark IT/ftp", "url": "https://sparkit.net.bd/ftp/", "iconHtml": "<span class=\"website-icon\">📂<\/span>"}];
+const STORAGE_KEY = "myWebsitePortal.customSites.v1";
+let customSites = [];
+let editingId = null;
+let selectedLogo = "";
+
+try { customSites = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); if (!Array.isArray(customSites)) customSites=[]; }
+catch(e) { customSites=[]; }
+
+const grid = document.getElementById("websiteGrid");
+const form = document.getElementById("websiteForm");
+const panel = document.getElementById("adminPanel");
+const searchInput = document.getElementById("websiteSearch");
+const clearButton = document.getElementById("clearSearch");
+const searchMessage = document.getElementById("searchMessage");
+const logoInput = document.getElementById("siteLogo");
+
+function safeUrl(value) {
+  try { const u = new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; }
+  catch(e) { return ""; }
+}
+function saveCustomSites() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customSites)); }
+  catch(e) { alert("তথ্য সংরক্ষণ করা যায়নি। লোগোর ফাইলটি খুব বড় হতে পারে। ছোট PNG ব্যবহার করুন।"); throw e; }
+}
+function renderCards() {
+  grid.innerHTML = "";
+  const allSites = defaultSites.concat(customSites);
+  allSites.forEach((site, index) => {
+    const item = document.createElement("div");
+    item.className = "website-item";
+    item.dataset.search = (site.name + " " + site.caption + " " + site.url).toLocaleLowerCase();
+    const link = document.createElement("a");
+    link.className = "website-button";
+    link.href = site.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = site.name;
+    const icon = document.createElement("span");
+    icon.className = "website-icon";
+    if (site.logo) {
+      const img = document.createElement("img");
+      img.src = site.logo; img.alt = site.name + " logo";
+      icon.appendChild(img);
+    } else if (site.iconHtml) {
+      icon.innerHTML = site.iconHtml;
+    } else {
+      icon.textContent = "🌐";
+    }
+    const title = document.createElement("span");
+    title.textContent = site.name;
+    link.append(icon, title);
+    const caption = document.createElement("span");
+    caption.className = "website-name";
+    caption.textContent = site.caption;
+    item.append(link, caption);
+    if (site.custom) {
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      const edit = document.createElement("button"); edit.type="button"; edit.className="edit-card"; edit.textContent="এডিট";
+      edit.addEventListener("click", () => startEdit(site.id));
+      const del = document.createElement("button"); del.type="button"; del.className="delete-card"; del.textContent="ডিলিট";
+      del.addEventListener("click", () => deleteSite(site.id));
+      actions.append(edit, del); item.appendChild(actions);
+    }
+    grid.appendChild(item);
+  });
+  searchWebsites();
+}
+function searchWebsites() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  let count = 0;
+  grid.querySelectorAll(".website-item").forEach(item => {
+    const match = item.dataset.search.includes(query);
+    item.style.display = match ? "" : "none";
+    if (match) count++;
+  });
+  clearButton.style.display = query ? "block" : "none";
+  searchMessage.textContent = query ? (count ? "পাওয়া গেছে: " + count + "টি ওয়েবসাইট" : "কোনো ওয়েবসাইট পাওয়া যায়নি!") : "";
+}
+function resetForm() {
+  form.reset(); selectedLogo=""; editingId=null;
+  document.getElementById("formTitle").textContent="নতুন ওয়েবসাইট কার্ড";
+  document.getElementById("logoStatus").textContent="";
+}
+function startEdit(id) {
+  const site = customSites.find(s => s.id === id); if (!site) return;
+  editingId=id; selectedLogo=site.logo || "";
+  document.getElementById("siteName").value=site.name;
+  document.getElementById("siteCaption").value=site.caption;
+  document.getElementById("siteUrl").value=site.url;
+  document.getElementById("formTitle").textContent="কার্ড এডিট করুন";
+  document.getElementById("logoStatus").textContent=selectedLogo ? "আগের লোগো রাখা হবে; নতুন PNG দিলে পরিবর্তন হবে।" : "";
+  panel.classList.add("open"); panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function deleteSite(id) {
+  if (!confirm("এই কার্ডটি মুছে ফেলতে চান?")) return;
+  customSites=customSites.filter(s=>s.id!==id); saveCustomSites(); renderCards();
+}
+logoInput.addEventListener("change", () => {
+  const file=logoInput.files && logoInput.files[0];
+  if (!file) return;
+  if (file.type!=="image/png") { alert("অনুগ্রহ করে PNG ফাইল নির্বাচন করুন।"); logoInput.value=""; return; }
+  const reader=new FileReader();
+  reader.onload=()=>{ selectedLogo=reader.result; document.getElementById("logoStatus").textContent="লোগো নির্বাচন করা হয়েছে।"; };
+  reader.onerror=()=>alert("লোগো পড়া যায়নি। আবার চেষ্টা করুন।");
+  reader.readAsDataURL(file);
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const name=document.getElementById("siteName").value.trim();
+  const caption=document.getElementById("siteCaption").value.trim();
+  const url=safeUrl(document.getElementById("siteUrl").value.trim());
+  if (!url) { alert("সঠিক http বা https ওয়েবসাইট লিংক দিন।"); return; }
+  if (!selectedLogo && !editingId) { alert("একটি PNG লোগো নির্বাচন করুন।"); return; }
+  const record={id:editingId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random()),name,caption,url,logo:selectedLogo,custom:true};
+  if (editingId) customSites=customSites.map(s=>s.id===editingId?record:s);
+  else customSites.push(record);
+  try { saveCustomSites(); } catch(e) { return; }
+  resetForm(); panel.classList.remove("open"); renderCards();
+});
+document.getElementById("adminToggle").addEventListener("click",()=>{ resetForm(); panel.classList.toggle("open"); });
+document.getElementById("cancelEdit").addEventListener("click",()=>{ resetForm(); panel.classList.remove("open"); });
+searchInput.addEventListener("input",searchWebsites);
+clearButton.addEventListener("click",()=>{searchInput.value="";searchWebsites();searchInput.focus();});
+renderCards();
+</script>
+</body>
+</html>
